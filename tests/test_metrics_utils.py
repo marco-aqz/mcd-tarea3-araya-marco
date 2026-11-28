@@ -153,7 +153,7 @@ class TestMetricsUtils(unittest.TestCase):
                              [0, 1]])
         npt.assert_array_equal(result, expected)
         self.assertEqual(np.sum(result), len(y_true))
-        
+
         #self.fail("TODO: implementar este test")
 
     def test_confusion_matrix_raises_for_unknown_label(self):
@@ -165,7 +165,14 @@ class TestMetricsUtils(unittest.TestCase):
         - Llamar a confusion_matrix con labels=["a", "b"]
         - Verificar que se lanza un ValueError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+        metrics = MetricsUtils()
+        y_true = ["a", "b"]
+        y_pred = ["a", "c"]
+
+        with self.assertRaises(ValueError):
+            metrics.confusion_matrix(y_true, y_pred, labels=["a", "b"])
+        
+        #self.fail("TODO: implementar este test")
 
 
 if __name__ == "__main__":
