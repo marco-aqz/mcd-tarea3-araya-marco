@@ -87,7 +87,14 @@ class TestMetricsUtils(unittest.TestCase):
         - Usar la misma lista como y_true e y_pred
         - Verificar que mae devuelve 0.0 (usar self.assertAlmostEqual)
         """
-        self.fail("TODO: implementar este test")
+        metrics = MetricsUtils()
+        y_true = [1, 2, 3]
+        y_pred = list(y_true)
+
+        result = metrics.mae(y_true, y_pred)
+        self.assertAlmostEqual(result, 0.0)
+
+        #self.fail("TODO: implementar este test")
 
     def test_accuracy_basic_case(self):
         """Test que verifica que accuracy devuelve la fracción de aciertos.
