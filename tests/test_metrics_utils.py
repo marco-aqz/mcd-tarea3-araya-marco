@@ -122,7 +122,14 @@ class TestMetricsUtils(unittest.TestCase):
         - Llamar a accuracy con dos listas vacías
         - Verificar que se lanza un ValueError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+        metrics = MetricsUtils()
+        y_true = [ ]
+        y_pred = [ ]
+
+        with self.assertRaises(ValueError):
+            metrics.accuracy(y_true, y_pred)
+        
+        #self.fail("TODO: implementar este test")
 
     def test_confusion_matrix_rows_are_true_labels(self):
         """Test que verifica la orientación de la matriz de confusión
