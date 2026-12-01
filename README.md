@@ -2,6 +2,9 @@
 
 Proyecto mínimo con dos clases de utilidades y sus esqueletos de pruebas.
 
+Tarea N° 3 Ingeniería de Software
+Nombre: Marco Araya Quezada
+
 ## Estructura
 
 - `src/metrics_utils.py` — `MetricsUtils`: `rmse`, `mae`, `accuracy`, `confusion_matrix` (NumPy).
@@ -38,5 +41,14 @@ MCD_MUTANT=1 python -m unittest tests.test_metrics_utils
 Con la variable `MCD_MUTANT=1` la suite corre contra la versión con bug.
 Una suite correcta hace que **al menos un test falle** en este modo.
 
-Tarea N° 3 Ingeniería de Software
-Nombre: Marco Araya Quezada
+
+
+## Prueba de mutación
+
+Se detecta el error en sólo 1 test: 
+FAIL: test_mae_basic_case (tests.test_metrics_utils.TestMetricsUtils.test_mae_basic_case)  
+self.assertAlmostEqual(result, 1.0)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0.3333333333333333 != 1.0 within 7 places (0.6666666666666667 difference
+
+Esta diferencia se debe a que el método mutado calculó los errores del MAE como una resta simple sin considerar el valor absoluto de la diferencia, es decir calcula el MAE como promedios de (y_true - y_pred) y lo correcto era abs(y_true - y_pred).
