@@ -193,7 +193,21 @@ class TestFeatureEncoder(unittest.TestCase):
           (usar pandas.testing.assert_frame_equal)
         - Verificar que "age_bin" NO está en las columnas del original (usar self.assertNotIn)
         """
-        self.fail("TODO: implementar este test")
+        df = make_sample_df()
+        df_copy = df.copy()
+        encoder = FeatureEncoder()
+
+        encoder.bin_numeric(
+            df,
+            col="age",
+            edges=[0, 18, 65, 120],
+            labels=["young", "adult", "senior"],
+        )
+
+        pdt.assert_frame_equal(df, df_copy)
+        self.assertNotIn("age_bin", df.columns)
+
+        #self.fail("TODO: implementar este test")
 
 
 if __name__ == "__main__":
